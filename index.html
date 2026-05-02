@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="GlobeGame - ¡Ayuda a Globo a flotar, esquivar y soplar en esta aventura arcade adictiva!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>🎈 GlobeGame — Balloon Adventure</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- === HOME SCREEN === -->
+    <div id="home-screen" class="game-screen active">
+      <div class="floating-bubbles">
+        <div class="bubble" style="left:10%; width:40px; height:40px; background:rgba(255,100,100,0.5); --dur:7s; --delay:0s;"></div>
+        <div class="bubble" style="left:25%; width:25px; height:25px; background:rgba(100,200,255,0.5); --dur:9s; --delay:1s;"></div>
+        <div class="bubble" style="left:45%; width:55px; height:55px; background:rgba(255,200,100,0.4); --dur:11s; --delay:2s;"></div>
+        <div class="bubble" style="left:60%; width:30px; height:30px; background:rgba(100,255,150,0.5); --dur:8s; --delay:0.5s;"></div>
+        <div class="bubble" style="left:75%; width:45px; height:45px; background:rgba(200,100,255,0.4); --dur:10s; --delay:3s;"></div>
+        <div class="bubble" style="left:90%; width:20px; height:20px; background:rgba(255,150,200,0.5); --dur:6s; --delay:1.5s;"></div>
+        <div class="bubble" style="left:35%; width:35px; height:35px; background:rgba(255,255,100,0.4); --dur:12s; --delay:4s;"></div>
+        <div class="bubble" style="left:55%; width:28px; height:28px; background:rgba(100,150,255,0.5); --dur:8.5s; --delay:2.5s;"></div>
+      </div>
+
+      <div class="game-logo" style="position:relative; z-index:1;">
+        <span class="logo-balloon">🎈</span>
+        <h1>GLOBE<br>GAME</h1>
+        <div class="logo-subtitle">Balloon Adventure</div>
+      </div>
+
+      <button id="btn-play" class="btn btn-play" style="position:relative; z-index:1;">▶ JUGAR</button>
+
+      <div class="btn-row" style="position:relative; z-index:1;">
+        <button id="btn-shop" class="btn btn-icon" title="Tienda">🛍️</button>
+        <button id="btn-achievements" class="btn btn-icon" title="Logros">🏆</button>
+        <button id="btn-settings" class="btn btn-icon" title="Configuración">⚙️</button>
+      </div>
+
+      <div class="home-stats" style="position:relative; z-index:1;">
+        <div class="home-highscore">🏆 Mejor: <span id="home-highscore-value">0</span></div>
+        <div class="home-coins">🪙 Monedas: <span id="home-coins">0</span></div>
+      </div>
+
+      <div class="home-hints" style="position:relative; z-index:1;">
+        <div class="hint-item">
+          <span class="hint-icon">🕹️</span>
+          <span class="hint-text">Joystick<br>izquierdo</span>
+        </div>
+        <div class="hint-item">
+          <span class="hint-icon">👆</span>
+          <span class="hint-text">Toca der.<br>impulsar</span>
+        </div>
+        <div class="hint-item">
+          <span class="hint-icon">💨</span>
+          <span class="hint-text">Botón<br>soplar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- === HUD SCREEN === -->
+    <div id="hud-screen" class="game-screen hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div id="hud-lives" class="hud-lives">🎈🎈🎈</div>
+          <div id="hud-zone" class="hud-zone">🏙️ Ciudad</div>
+          <div id="hud-coins" class="hud-coins-ingame">🪙 0</div>
+        </div>
+        <div class="hud-center">
+          <div id="hud-score" class="hud-score">0</div>
+          <div id="hud-altitude" class="hud-altitude">0m</div>
+          <div id="hud-wave" class="hud-wave">Oleada 1</div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-pause" class="hud-pause-btn">⏸</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === PAUSE SCREEN === -->
+    <div id="pause-screen" class="game-screen hidden">
+      <div class="pause-title">⏸ PAUSA</div>
+      <button id="btn-resume" class="btn btn-play">▶ CONTINUAR</button>
+      <button id="btn-restart" class="btn btn-secondary">🔄 REINICIAR</button>
+      <button id="btn-menu" class="btn btn-secondary">🏠 MENÚ</button>
+    </div>
+
+    <!-- === GAME OVER SCREEN === -->
+    <div id="gameover-screen" class="game-screen hidden">
+      <div class="gameover-balloon">🎈💥</div>
+      <div class="gameover-title">GAME OVER</div>
+      <div class="gameover-stats">
+        <div class="gameover-score-label">Puntuación</div>
+        <div id="final-score" class="gameover-score-value">0</div>
+        <div id="go-coins-earned" class="gameover-coins">🪙 +0</div>
+        <div class="gameover-highscore">🏆 Mejor: <span id="high-score">0</span></div>
+        <div id="new-highscore-badge" class="new-highscore-badge">⭐ ¡NUEVO RÉCORD! ⭐</div>
+      </div>
+      <button id="btn-retry" class="btn btn-play">🔄 REINTENTAR</button>
+      <button id="btn-go-menu" class="btn btn-secondary">🏠 MENÚ</button>
+    </div>
+
+    <!-- === SETTINGS SCREEN === -->
+    <div id="settings-screen" class="game-screen hidden">
+      <div class="settings-title">⚙️ Configuración</div>
+      <div class="settings-group">
+        <div class="settings-row">
+          <span class="settings-label">🎵 Música</span>
+          <input type="range" id="music-volume" min="0" max="100" value="30">
+        </div>
+        <div class="settings-row">
+          <span class="settings-label">🔊 Efectos</span>
+          <input type="range" id="sfx-volume" min="0" max="100" value="50">
+        </div>
+      </div>
+      <button id="btn-settings-back" class="btn btn-secondary" style="margin-top:20px;">← VOLVER</button>
+    </div>
+
+    <!-- === SHOP SCREEN === -->
+    <div id="shop-screen" class="game-screen hidden">
+      <div class="shop-header">
+        <div class="shop-title">🛍️ Tienda</div>
+        <div id="shop-coins" class="shop-coins">🪙 0</div>
+      </div>
+      <div class="shop-body">
+        <div class="shop-section">
+          <h3 class="shop-section-title">🎨 Skins de Globo</h3>
+          <div id="skins-grid" class="shop-grid"></div>
+        </div>
+        <div class="shop-section">
+          <h3 class="shop-section-title">⬆️ Mejoras Permanentes</h3>
+          <div id="upgrades-grid" class="shop-grid"></div>
+        </div>
+      </div>
+      <button id="btn-shop-back" class="btn btn-secondary" style="margin-top:15px;">← VOLVER</button>
+    </div>
+
+    <!-- === ACHIEVEMENTS SCREEN === -->
+    <div id="achievements-screen" class="game-screen hidden">
+      <div class="achieve-header">
+        <div class="achieve-title">🏆 Logros</div>
+        <div id="achievements-progress" class="achieve-progress">0/20 (0%)</div>
+      </div>
+      <div id="achievements-grid" class="achieve-grid"></div>
+      <button id="btn-achieve-back" class="btn btn-secondary" style="margin-top:15px;">← VOLVER</button>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/utils.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/obstacles.js"></script>
+  <script src="js/powerups.js"></script>
+  <script src="js/waves.js"></script>
+  <script src="js/bosses.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/floatingtext.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
